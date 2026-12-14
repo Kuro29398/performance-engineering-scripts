@@ -1,174 +1,111 @@
-# Map Comparison Tool
+<div align="center">
 
-A Windows-based Streamlit application that reads map names and entry counts from screenshots using OCR, compares two regions, and calculates the difference.
+# 🗺️ Map Entry Comparator
 
-## Features
+**Compare map entry counts across regions using screenshot-based OCR.**
 
-- Upload screenshots for two regions
-- Paste screenshots directly with `Ctrl+V`
-- Use custom region names, such as `EUC` and `EUW`
-- Extract map names and entry counts using Tesseract OCR
-- Calculate:
+![Python](https://img.shields.io/badge/Python-3.13%2B-3776AB?style=flat-square&logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
+![Platform](https://img.shields.io/badge/Platform-Windows-0078D4?style=flat-square)
+![Output](https://img.shields.io/badge/Export-CSV-218838?style=flat-square)
 
-```text
-Delta = Base region entries - Other region entries
-```
+[Comparison tools](../) · [Application source](app.py)
 
-- Show summary cards:
-  - Total Maps
-  - Exact Matches
-  - Differences
-  - Need Review
-- Flag unclear OCR results
-- Flag maps missing from either region
-- Copy data from the final table
-- Download results as CSV
-- Clear results and start a new comparison
+</div>
 
-## Requirements
+---
 
-- Windows
-- Python 3.13 or newer
-- Tesseract OCR
-- Git Bash or PowerShell
+## ✨ Features
 
-## Installation
+| Capability | Description |
+| :--- | :--- |
+| Screenshot input | Upload or paste screenshots with Ctrl+V |
+| OCR extraction | Read map names and entry counts using Tesseract |
+| Regional comparison | Compare two regions with customizable labels |
+| Summary | Total maps, exact matches, differences and items needing review |
+| Validation | Flag missing maps and unclear OCR results |
+| Export | Copy results or download CSV; clear and start again |
 
-### 1. Create and activate the virtual environment
+## ⚙️ Setup
 
-From Git Bash:
+**Requirements:** Windows, Python 3.13 or newer, Tesseract OCR, Git Bash or PowerShell.
+
+### 01 · Create a virtual environment
+
+Run from this tool's directory using Git Bash:
 
 ```bash
 python -m venv .venv
 source .venv/Scripts/activate
 ```
 
-### 2. Install Python packages
+### 02 · Install dependencies
 
 ```bash
 python -m pip install --upgrade pip
 python -m pip install streamlit pytesseract pillow pandas st-img-pastebutton
 ```
 
-### 3. Install Tesseract OCR
+### 03 · Configure Tesseract
 
-Install Tesseract OCR for Windows.
+Install Tesseract OCR for Windows and update `TESSERACT_PATH` in [app.py](app.py) to match your local installation. The source currently contains a machine-specific path.
 
-The application expects Tesseract at:
-
-```text
-C:\Users\1043568\AppData\Local\Tesseract-OCR\tesseract.exe
-```
-
-If Tesseract is installed somewhere else, update `TESSERACT_PATH` in `app.py`.
-
-Test the installation:
+Verify the installation using its executable path, or run the following if Tesseract is on your PATH:
 
 ```bash
-"/c/Users/1043568/AppData/Local/Tesseract-OCR/tesseract.exe" --version
+tesseract --version
 ```
 
-## Run the application
-
-Activate the virtual environment:
-
-```bash
-source .venv/Scripts/activate
-```
-
-Start the application:
+### 04 · Launch
 
 ```bash
 python -m streamlit run app.py
 ```
 
-Open the application in a browser:
+Open [localhost:8501](http://localhost:8501).
+
+## 🔄 Usage
+
+1. Enter the base and comparison region names.
+2. Upload or paste screenshots for each region.
+3. Select **Read screenshots and compare**.
+4. Review the summary and comparison table.
+5. Copy the results or export a CSV.
 
 ```text
-http://localhost:8501
+Delta = Base region entries - Other region entries
 ```
 
-## How to use
+## 📊 Example results
 
-1. Enter the name of the base region.
-2. Enter the name of the other region.
-3. Upload or paste screenshots for the base region.
-4. Upload or paste screenshots for the other region.
-5. Click **Read screenshots and compare**.
-6. Review the final comparison table.
-7. Copy the table or download it as CSV.
+Illustrative data:
 
-## Screenshot requirements
+| Map name | Base entries | Other entries | Delta | Status |
+| :--- | ---: | ---: | ---: | :--- |
+| product_map | 120 | 100 | 20 | ✅ Read clearly |
 
-For better OCR accuracy:
+The result includes map name, both regional entry counts, delta and status.
 
-- Keep the `Name` and `Entries` columns visible.
-- Use clear, high-resolution screenshots.
-- Keep the same zoom level for both regions.
-- Do not cut off map names or entry counts.
-- Use multiple screenshots if the table is longer than one screen.
-- Include overlapping rows when using multiple screenshots.
+> [!IMPORTANT]
+> Missing data is not treated as zero. Missing maps remain blank, and low-confidence OCR results are flagged. Review all items marked **Need Review**.
 
-## Result columns
+## 📸 Screenshot guidelines
 
-| Column | Description |
-|---|---|
-| Map name | Name of the map |
-| Base region entries | Entry count from the base region |
-| Other region entries | Entry count from the other region |
-| Delta | Base entries minus other entries |
-| Status | OCR or missing-data warning |
+- Keep the Name and Entries columns visible.
+- Use clear screenshots with consistent zoom.
+- Avoid cutting off map names or counts.
+- For long tables, capture multiple screenshots with overlapping rows.
 
-Example:
+## 🛑 Stop the application
 
-| Map name | EUC entries | EUW entries | Delta | Status |
-|---|---:|---:|---:|---|
-| `wsi_PRODUCT` | 120 | 100 | 20 | ✅ Read clearly |
+Press Ctrl+C in the terminal, then run `deactivate` to leave the virtual environment.
 
-## Missing or unclear data
+Keep the local `.venv/` directory out of version control.
 
-The application does not treat missing data as zero.
+---
 
-If a map is not detected in one region, the result is shown as blank and the row is flagged:
+<div align="center">
 
-```text
-⚠️ Not detected in EUW
-```
+Capture · Compare · Validate
 
-If OCR confidence is low, the row is flagged:
-
-```text
-⚠️ Check EUC OCR
-```
-
-Always review rows marked **Need Review** before using the final results.
-
-## Stop the application
-
-In the terminal running Streamlit, press:
-
-```text
-Ctrl+C
-```
-
-Leave the virtual environment:
-
-```bash
-deactivate
-```
-
-## Recommended project structure
-
-```text
-map-comparison-tool/
-├── app.py
-├── README.md
-├── .gitignore
-└── .venv/
-```
-
-The `.venv` folder should not be committed to GitHub.
-
-## License
-
-Add your project license here.
+</div>
