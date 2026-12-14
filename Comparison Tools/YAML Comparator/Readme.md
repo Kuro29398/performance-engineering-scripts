@@ -1,35 +1,66 @@
-# PROD vs PERF Config Compare Tool – V5
+<div align="center">
 
-## Purpose
-This tool compares **PROD configuration against PERF** and identifies:
+# ⚙️ YAML Configuration Comparator
 
-- **Value Changed**
-- **Missing in PERF**
-- **Added in PERF**
-- **Same** when using Full Validation
+**Validate configuration differences between production and performance environments.**
 
-It supports YAML/config files and also searches inside values such as `JAVA_OPTS`.
+![YAML](https://img.shields.io/badge/YAML-Configuration-CB171E?style=flat-square)
+![Platform](https://img.shields.io/badge/Platform-Windows-0078D4?style=flat-square)
+![Output](https://img.shields.io/badge/Export-CSV-218838?style=flat-square)
 
-## How to Run
+[Comparison tools](../) · [Download tool ZIP](YAML_Config_Compare_Tool.zip)
 
-1. Extract `PROD_PERF_Config_Compare_Tool_V5.zip`.
+</div>
+
+---
+
+## ✨ Features
+
+| Capability | Description |
+| :--- | :--- |
+| Delta Only | Show configuration differences |
+| Full Validation | Include unchanged values |
+| Quick and Custom Filters | Search relevant settings, including values such as JAVA_OPTS |
+| Detailed comparison | Inspect complete baseline and comparison values |
+| CSV export | Save comparison results for review |
+
+## 📊 Result categories
+
+| Status | Meaning |
+| :--- | :--- |
+| 🟠 Value Changed | Key exists in both files but values differ |
+| 🔴 Missing in PERF | Baseline key is absent in the comparison file |
+| 🟢 Added in PERF | Key exists only in the comparison file |
+| ⚪ Same | Values match (Full Validation) |
+
+## 🚀 Getting started
+
+1. Download and extract [YAML_Config_Compare_Tool.zip](YAML_Config_Compare_Tool.zip).
 2. Open the extracted folder.
-3. Double-click **`Start_YAML_Compare_V5.bat`**.
-4. Select the **PROD file** under `PROD (Baseline)`.
-5. Select the corresponding **PERF file** under `PERF`.
+3. Launch `Start_YAML_Compare_V5.bat` (as named in the existing tool instructions).
+4. Select the production file under **PROD (Baseline)**.
+5. Select the corresponding performance file under **PERF**.
 6. Click **Compare**.
-7. Use **Delta Only** to see differences or **Full Validation** to see everything.
-8. Optionally use Quick Filter or Custom Filter, e.g. `cassandra`, `parallel`, `java`, `memory`.
-9. Click any result to see its complete PROD/PERF value.
-10. Use **Export CSV** if required.
+7. Select Delta Only or Full Validation.
+8. Apply filters or inspect individual results as needed.
+9. Export the results to CSV.
 
-## Which Files to Upload?
-
-You only need to provide the **two corresponding files** you want to compare:
+## 📂 Inputs
 
 ```text
-PROD file → PROD (Baseline)
-PERF file → PERF
+PROD configuration  → PROD (Baseline)
+PERF configuration  → PERF
 ```
 
-For example:
+Use two corresponding YAML or configuration files. Example filter terms: `cassandra`, `parallel`, `java`, `memory`.
+
+> [!NOTE]
+> Review differences before applying any configuration changes. Use sanitized input files and avoid exposing credentials or secrets in exported reports.
+
+---
+
+<div align="center">
+
+Compare · Inspect · Validate
+
+</div>
